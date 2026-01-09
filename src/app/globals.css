@@ -1,26 +1,87 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fbf9f4; /* Warmer Anthropic-style beige */
+  --foreground: #002147; /* Navy */
+  --accent: #1a365d; 
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-newsreader); 
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-newsreader);
+  --font-geist: var(--font-geist-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer utilities {
+  .section-padding {
+    @apply py-24 md:py-40 lg:py-60;
   }
+  .container-max {
+    @apply max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16;
+  }
+}
+
+.anthropic-border {
+  border: 1px solid rgba(0, 33, 71, 0.1);
+}
+
+.anthropic-line {
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(0, 33, 71, 0.1), transparent);
+}
+
+.serif-italic {
+  font-style: italic;
+  font-weight: 400;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 17px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.04;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  filter: contrast(120%) brightness(100%);
+}
+
+::selection {
+  background-color: #002147;
+  color: #fbf9f4;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.01em;
+  font-weight: 500;
+}
+
+.font-geist {
+  font-family: var(--font-geist-sans);
+}
+
+.section-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(to right, transparent, rgba(0, 33, 71, 0.1), transparent);
 }

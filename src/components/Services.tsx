@@ -1,0 +1,66 @@
+"use client";
+
+import { motion } from "framer-motion";
+
+export default function Services() {
+  const services = [
+    {
+      title: "Technology",
+      description: "Direct investment in enterprise software, fintech, and emerging technologies with proven product-market fit and scalable infrastructure."
+    },
+    {
+      title: "Consumer Brands",
+      description: "Partnering with category-defining consumer products and services that exhibit strong brand loyalty and exceptional unit economics."
+    },
+    {
+      title: "Growth Capital",
+      description: "Providing strategic capital and operational expertise to high-growth companies looking to dominate their market segments."
+    },
+    {
+      title: "Strategic Advisory",
+      description: "Bespoke advisory services for leadership teams on capital markets, M&A strategy, and long-term value creation."
+    }
+  ];
+
+  return (
+    <section id="services" className="section-padding bg-background relative overflow-hidden">
+      <div className="section-divider absolute top-0"></div>
+      
+      <div className="container-max">
+        <div className="grid lg:grid-cols-12 gap-16 md:gap-24 lg:gap-32">
+          <div className="lg:col-span-5">
+            <h2 className="text-[10px] md:text-[11px] font-bold uppercase tracking-[0.5em] text-foreground/30 mb-10 md:mb-16 font-geist border-l-2 border-foreground/20 pl-6 py-1">Expertise</h2>
+            <h3 className="text-[42px] sm:text-[56px] md:text-[80px] leading-[1.1] md:leading-[1] mb-10 md:mb-16 tracking-tight font-medium">
+              Operational <br />
+              <span className="serif-italic italic text-foreground/30">excellence.</span>
+            </h3>
+            <p className="text-xl md:text-2xl text-foreground/40 leading-relaxed max-w-md font-light">
+              We provide more than just capital. We partner with founders to build scalable, resilient market leaders.
+            </p>
+          </div>
+          
+          <div className="lg:col-span-7">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+              {services.map((service, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 1, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                  viewport={{ once: true }}
+                  className="group relative p-8 md:p-12 border border-foreground/5 hover:border-foreground/10 hover:bg-foreground/[0.01] transition-all duration-500"
+                >
+                  <p className="text-[10px] md:text-[11px] font-bold uppercase tracking-[0.3em] text-foreground/20 mb-8 font-geist">Sector 0{index + 1}</p>
+                  <h4 className="text-2xl md:text-3xl font-medium mb-4 md:mb-6 tracking-tight group-hover:translate-x-1 transition-transform duration-500">{service.title}</h4>
+                  <p className="text-lg md:text-xl text-foreground/40 leading-relaxed font-light group-hover:text-foreground/60 transition-colors duration-500">
+                    {service.description}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
